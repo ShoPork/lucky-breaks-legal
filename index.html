@@ -3,23 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucky Breaks</title>
+  <title>Lucky Breaks — puzzle game for iPhone & Android</title>
+  <meta name="description" content="Out of moves? Smash, burn, stash, or draw the exact piece you need. Free on iPhone and Android." />
+  <link rel="canonical" href="https://shopork.github.io/lucky-breaks-legal/" />
+  <link rel="icon" href="img/icon.jpg" />
+  <link rel="apple-touch-icon" href="img/icon.jpg" />
+
+  <!-- Link previews (WhatsApp, Telegram, iMessage, Facebook, X). Image URLs must be absolute. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lucky Breaks" />
+  <meta property="og:title" content="Lucky Breaks — puzzle game" />
+  <meta property="og:description" content="Out of moves? Smash, burn, stash, or draw the exact piece you need. Free on iPhone and Android." />
+  <meta property="og:url" content="https://shopork.github.io/lucky-breaks-legal/" />
+  <meta property="og:image" content="https://shopork.github.io/lucky-breaks-legal/img/og-image.jpg" />
+  <meta property="og:image:secure_url" content="https://shopork.github.io/lucky-breaks-legal/img/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lucky Breaks app icon and tagline" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lucky Breaks — puzzle game" />
+  <meta name="twitter:description" content="Out of moves? Smash, burn, stash, or draw the exact piece you need." />
+  <meta name="twitter:image" content="https://shopork.github.io/lucky-breaks-legal/img/og-image.jpg" />
+
   <style>
     :root { color-scheme: dark; }
-    body { margin: 0; padding: 32px 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0f1026; color: #eef0ff; line-height: 1.65; }
-    main { max-width: 720px; margin: 0 auto; background: #171938; border: 1px solid #2b2f63; border-radius: 16px; padding: 32px; }
-    h1 { margin-top: 0; }
-    a { color: #67e8f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: linear-gradient(180deg, #0f1026, #171a44); color: #eef0ff; line-height: 1.6; }
+    main { max-width: 460px; width: 100%; text-align: center; }
+    .icon { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+    h1 { margin: 20px 0 4px; font-size: 34px; }
+    .tagline { color: #67e8f9; margin: 0 0 28px; font-size: 18px; }
+    .stores { display: flex; flex-direction: column; gap: 12px; }
+    .store { display: block; padding: 15px 20px; border-radius: 14px; background: #171938; border: 1px solid #2b2f63; color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; }
+    .store.primary { background: #3b46d6; border-color: #5865f2; }
+    .store[hidden] { display: none; }
+    footer { margin-top: 32px; font-size: 14px; color: #a5accf; }
+    footer a { color: #67e8f9; }
   </style>
 </head>
 <body>
   <main>
+    <img class="icon" src="img/icon.jpg" alt="Lucky Breaks icon" width="132" height="132" />
     <h1>Lucky Breaks</h1>
-    <p>A puzzle game for iOS and Android by Shoham Bracha.</p>
-    <ul>
-      <li><a href="support/">Support</a></li>
-      <li><a href="privacy/">Privacy Policy</a></li>
-    </ul>
+    <p class="tagline">Out of moves? Smash, burn, stash, or draw the exact piece you need.</p>
+    <div class="stores">
+      <a class="store" id="ios" href="#" hidden>Download on the App Store</a>
+      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.blockgames.blockpuzzle">Get it on Google Play</a>
+    </div>
+    <footer>
+      A puzzle game by Shoham Bracha ·
+      <a href="support/">Support</a> ·
+      <a href="privacy/">Privacy Policy</a>
+    </footer>
   </main>
+  <script>
+    // Paste the App Store link here once the iOS listing is live; the button stays hidden until then.
+    var APP_STORE_URL = '';
+    var ios = document.getElementById('ios');
+    var android = document.getElementById('android');
+    if (APP_STORE_URL) { ios.href = APP_STORE_URL; ios.hidden = false; }
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    if (isIOS && APP_STORE_URL) { ios.classList.add('primary'); }
+    else if (/Android/.test(ua)) { android.classList.add('primary'); }
+  </script>
 </body>
 </html>
