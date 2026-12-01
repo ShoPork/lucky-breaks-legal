@@ -1,9 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-title-he="תמיכה — Lucky Breaks">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — Lucky Breaks</title>
+  <script>
+    // Pick English or Hebrew from the phone/browser language (?lang=he|en or the switch link overrides it).
+    (function () {
+      var lang = null, KEY = 'lb-lang';
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'he' || q === 'en') { lang = q; localStorage.setItem(KEY, q); } else { lang = localStorage.getItem(KEY); }
+      } catch (e) {}
+      if (lang !== 'he' && lang !== 'en') {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        lang = 'en';
+        for (var i = 0; i < list.length; i++) {
+          var c = String(list[i]).toLowerCase().slice(0, 2);
+          if (c === 'he' || c === 'iw') { lang = 'he'; break; }
+          if (c === 'en') break;
+        }
+      }
+      var root = document.documentElement;
+      root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr'; root.setAttribute('data-lang', lang);
+      if (lang === 'he' && root.getAttribute('data-title-he')) document.title = root.getAttribute('data-title-he');
+    })();
+  </script>
   <style>
     :root { color-scheme: dark; }
     body {
@@ -50,10 +72,15 @@
       border-bottom: 1px solid #262a59;
     }
     .faq-item strong { color: #ffffff; display: block; margin-bottom: 4px; }
+    html[data-lang="he"] .en, html:not([data-lang="he"]) .he { display: none !important; }
+    .lang-switch { float: inline-end; font-size: 14px; color: #67e8f9; text-decoration: none; padding: 4px 12px; border: 1px solid #2b2f63; border-radius: 999px; margin-inline-start: 12px; }
   </style>
 </head>
 <body>
   <main>
+    <a class="lang-switch en" href="?lang=he" lang="he">עברית</a>
+    <a class="lang-switch he" href="?lang=en" lang="en">English</a>
+    <div class="en" lang="en">
     <h1>Lucky Breaks — Support</h1>
     <p class="meta"><strong>App:</strong> Lucky Breaks (iOS &amp; Android) &nbsp;|&nbsp; <strong>Developer:</strong> Shoham Bracha</p>
 
@@ -96,9 +123,67 @@
       Open <em>Settings → Delete All Data</em> in the app. This clears your saved run, high score, coins and upgrades on your device. Scores already posted to the leaderboard are kept by Game Center or Google Play Games.
     </div>
 
+    <div class="faq-item">
+      <strong>How do I change the game's language?</strong>
+      The game shows English or Hebrew based on your phone's language. You can also pick a language yourself under <em>Settings → Language</em>.
+    </div>
+
     <p style="margin-top: 28px; font-size: 14px; color: #a5accf;">
       Privacy Policy: <a href="../privacy/">https://shopork.github.io/lucky-breaks-legal/privacy/</a>
     </p>
+    </div>
+    <div class="he" lang="he">
+    <h1>Lucky Breaks — תמיכה</h1>
+    <p class="meta"><strong>אפליקציה:</strong> Lucky Breaks (‏iOS ואנדרואיד) &nbsp;|&nbsp; <strong>מפתח:</strong> שוהם ברכה</p>
+
+    <div class="contact-box">
+      <h2 style="margin-top: 0;">פנייה לתמיכה</h2>
+      <p>מצאתם באג, יש לכם שאלה או רעיון? שלחו מייל למפתח ותקבלו תשובה בהקדם.</p>
+      <p><strong>דוא״ל:</strong> <a href="mailto:123shohambr123@gmail.com" dir="ltr">123shohambr123@gmail.com</a></p>
+      <a class="email-btn" href="mailto:123shohambr123@gmail.com?subject=Lucky%20Breaks%20Support">שליחת מייל לתמיכה</a>
+    </div>
+
+    <h2>שאלות נפוצות</h2>
+
+    <div class="faq-item">
+      <strong>איך ההתקדמות שלי נשמרת?</strong>
+      Lucky Breaks שומר את הלוח, מגש הצורות, הניקוד, השיא, המטבעות והשדרוגים מהחנות במכשיר שלכם אחרי כל מהלך. אפשר לסגור את האפליקציה בכל זמן ולהקיש על <em>המשך המשחק השמור</em> במסך הבית כדי להמשיך מאיפה שהפסקתם.
+    </div>
+
+    <div class="faq-item">
+      <strong>צריך חיבור לאינטרנט?</strong>
+      לא. אפשר לשחק במשחק המלא בלי אינטרנט ובלי חשבון. האינטרנט משמש רק לטבלת השיאים המקוונת ולפרסומות.
+    </div>
+
+    <div class="faq-item">
+      <strong>איך טבלת השיאים עובדת?</strong>
+      טבלת השיאים משתמשת ב-Game Center באייפון ובאייפד, וב-Google Play Games באנדרואיד. התחברו ל-Game Center או ל-Google Play Games והשיא שלכם יפורסם אוטומטית, תחת הכינוי או שם השחקן שלכם. ההתחברות היא רשות.
+    </div>
+
+    <div class="faq-item">
+      <strong>השם או הדירוג שלי לא מופיעים בטבלת השיאים (אנדרואיד).</strong>
+      אם פרופיל Google Play Games שלכם פרטי, הניקוד נשמר אבל שחקנים אחרים לא רואים את השם או הדירוג שלכם. אפשר לשנות את זה באפליקציית Google Play Games, בהגדרות הפרופיל.
+    </div>
+
+    <div class="faq-item">
+      <strong>איך מכבים צלילים או מוזיקה?</strong>
+      הקישו על סמל גלגל השיניים (הגדרות) במסך הבית או במהלך המשחק כדי להפעיל או לכבות אפקטים קוליים, מוזיקה ורטט, לשנות את העוצמה או להחליף ערכת צבעים.
+    </div>
+
+    <div class="faq-item">
+      <strong>איך מאפסים את נתוני המשחק?</strong>
+      פתחו באפליקציה את <em>הגדרות ← איפוס מלא</em>. הפעולה מוחקת את המשחק השמור, השיא, המטבעות והשדרוגים במכשיר שלכם. ניקוד שכבר פורסם בטבלת השיאים נשאר ב-Game Center או ב-Google Play Games.
+    </div>
+
+    <div class="faq-item">
+      <strong>איך מחליפים את שפת המשחק?</strong>
+      המשחק מוצג בעברית או באנגלית לפי שפת הטלפון. אפשר גם לבחור שפה ידנית בהגדרות ← שפה.
+    </div>
+
+    <p style="margin-top: 28px; font-size: 14px; color: #a5accf;">
+      מדיניות פרטיות: <a href="../privacy/" dir="ltr">https://shopork.github.io/lucky-breaks-legal/privacy/</a>
+    </p>
+    </div>
   </main>
 </body>
 </html>

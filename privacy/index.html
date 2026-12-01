@@ -1,9 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-title-he="מדיניות פרטיות — Lucky Breaks">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Lucky Breaks</title>
+  <script>
+    // Pick English or Hebrew from the phone/browser language (?lang=he|en or the switch link overrides it).
+    (function () {
+      var lang = null, KEY = 'lb-lang';
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'he' || q === 'en') { lang = q; localStorage.setItem(KEY, q); } else { lang = localStorage.getItem(KEY); }
+      } catch (e) {}
+      if (lang !== 'he' && lang !== 'en') {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        lang = 'en';
+        for (var i = 0; i < list.length; i++) {
+          var c = String(list[i]).toLowerCase().slice(0, 2);
+          if (c === 'he' || c === 'iw') { lang = 'he'; break; }
+          if (c === 'en') break;
+        }
+      }
+      var root = document.documentElement;
+      root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr'; root.setAttribute('data-lang', lang);
+      if (lang === 'he' && root.getAttribute('data-title-he')) document.title = root.getAttribute('data-title-he');
+    })();
+  </script>
   <style>
     :root { color-scheme: dark; }
     body {
@@ -34,10 +56,15 @@
       padding: 16px 20px;
       margin-top: 20px;
     }
+    html[data-lang="he"] .en, html:not([data-lang="he"]) .he { display: none !important; }
+    .lang-switch { float: inline-end; font-size: 14px; color: #67e8f9; text-decoration: none; padding: 4px 12px; border: 1px solid #2b2f63; border-radius: 999px; margin-inline-start: 12px; }
   </style>
 </head>
 <body>
   <main>
+    <a class="lang-switch en" href="?lang=he" lang="he">עברית</a>
+    <a class="lang-switch he" href="?lang=en" lang="en">English</a>
+    <div class="en" lang="en">
     <h1>Privacy Policy — Lucky Breaks</h1>
     <p class="meta"><strong>Effective date:</strong> November 29, 2026 &nbsp;|&nbsp; <strong>Developer:</strong> Shoham Bracha</p>
 
@@ -105,6 +132,77 @@
       <p><strong>Developer:</strong> Shoham Bracha<br />
       <strong>Email:</strong> <a href="mailto:123shohambr123@gmail.com">123shohambr123@gmail.com</a><br />
       <strong>Support page:</strong> <a href="../support/">Lucky Breaks Support</a></p>
+    </div>
+    </div>
+    <div class="he" lang="he">
+    <h1>מדיניות פרטיות — Lucky Breaks</h1>
+    <p class="meta"><strong>בתוקף מ:</strong> 29 בנובמבר 2026 &nbsp;|&nbsp; <strong>מפתח:</strong> שוהם ברכה</p>
+
+    <h2>1. סקירה כללית</h2>
+    <p><strong>Lucky Breaks</strong> הוא משחק פאזל לשחקן יחיד ל-iOS ולאנדרואיד. לא צריך חשבון אצלנו כדי לשחק, ואין לנו שרתים משלנו. אנחנו לא מבקשים במשחק את השם, כתובת הדוא״ל או כל מידע אישי אחר שלכם.</p>
+    <p>המדיניות הזו מסבירה מה נשמר במכשיר שלכם, מה משותף עם Apple או Google כשאתם משתמשים בטבלת השיאים המקוונת, ואיזה מידע אוסף שירות הפרסומות.</p>
+
+    <h2>2. נתוני משחק שנשמרים במכשיר</h2>
+    <p>ההתקדמות שלכם במשחק נשמרת רק במכשיר שלכם: הלוח הנוכחי, מגש הצורות, הניקוד, השיא, המטבעות, השדרוגים מהחנות, והגדרות כמו צלילים, מוזיקה, רטט וערכת צבעים. אנחנו אף פעם לא מעלים את הנתונים האלה לשרת כלשהו.</p>
+    <p>אפשר למחוק אותם בכל זמן באפליקציה דרך <strong>הגדרות ← איפוס מלא</strong>. גם הסרת האפליקציה מוחקת אותם.</p>
+
+    <h2>3. טבלת שיאים מקוונת (Game Center ו-Google Play Games)</h2>
+    <p>ב-Lucky Breaks יש טבלת שיאים מקוונת שהשימוש בה הוא רשות. היא מסופקת על ידי <strong>Apple Game Center</strong> ב-iOS ועל ידי <strong>Google Play Games Services</strong> באנדרואיד. המשחק מפעיל את טבלת השיאים דרך השירותים האלה; אנחנו עצמנו לא מקבלים ולא שומרים את נתוני טבלת השיאים שלכם. בנוסף, Play Games Services אוסף נתוני אבחון וניתוח משלו כדי לשמור על יציבות השירות.</p>
+    <p>אם אתם מחוברים ל-Game Center או ל-Google Play Games:</p>
+    <ul>
+      <li><strong>הניקוד שלכם נשלח:</strong> המשחק שולח את השיא שלכם לטבלת השיאים של הפלטפורמה.</li>
+      <li><strong>שחקנים אחרים יכולים לראות אותו:</strong> הניקוד מופיע בטבלת השיאים יחד עם הכינוי שלכם ב-Game Center או שם השחקן ב-Play Games, והדירוג שלכם.</li>
+      <li><strong>אתם רואים שחקנים אחרים:</strong> המשחק מוריד את השיאים המובילים, עם השמות הציבוריים של השחקנים, ואת הדירוג שלכם, כדי להציג את מסך טבלת השיאים.</li>
+    </ul>
+    <p>ההתחברות היא רשות. אם אתם לא מחוברים, שום דבר לא נשלח לטבלת השיאים ואפשר לשחק במשחק המלא.</p>
+    <p>Apple ו-Google מטפלות בנתונים האלה לפי מדיניות הפרטיות שלהן:</p>
+    <ul>
+      <li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">מדיניות הפרטיות של Apple</a> (Game Center)</li>
+      <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">מדיניות הפרטיות של Google</a> (Google Play Games)</li>
+    </ul>
+    <p><strong>שימו לב:</strong> <em>איפוס מלא</em> באפליקציה מוחק רק נתונים שבמכשיר שלכם. הוא לא מסיר ניקוד שכבר נמצא בטבלת השיאים. כדי לשלוט בפרופיל הציבורי שלכם או להסיר את הניקוד שלכם, היכנסו להגדרות Game Center ב-iOS, ובאנדרואיד ל<a href="https://play.google.com/games/profile" target="_blank" rel="noopener">פרופיל Play Games</a> או ל<a href="https://myaccount.google.com" target="_blank" rel="noopener">חשבון Google</a> שלכם, ושם אפשר גם למחוק את נתוני Play Games. באנדרואיד, אם פרופיל Play Games שלכם פרטי, הניקוד עדיין נשמר אבל שחקנים אחרים לא רואים את השם או הדירוג שלכם.</p>
+
+    <h2>4. פרסומות (Google AdMob)</h2>
+    <p>Lucky Breaks הוא משחק חינמי שמציג פרסומות של <strong>Google AdMob</strong> (‏Google Mobile Ads SDK):</p>
+    <ul>
+      <li>באנר פרסומת במסך המשחק,</li>
+      <li>פרסומת בסוף משחק,</li>
+      <li>סרטון עם פרס, שהצפייה בו היא רשות, אם בחרתם לחזור למשחק.</li>
+    </ul>
+    <p>המשחק מבקש פרסומות לא מותאמות אישית לכל פרסומת שהוא מציג (באנר, סוף משחק וסרטון עם פרס). אם אתם באזור הכלכלי האירופי, בבריטניה או בשווייץ, המשחק מציג קודם את טופס ההסכמה של Google ומבקש פרסומות רק בהתאם לבחירות שלכם. אפשר לשנות את הבחירות בכל זמן באפליקציה דרך הגדרות ← פרטיות במודעות. כדי להציג ולמדוד פרסומות, למנוע הונאות ולהגביל את מספר הפעמים שאתם רואים פרסומת, ה-Google Mobile Ads SDK עשוי לאסוף:</p>
+    <ul>
+      <li><strong>מזהים:</strong> מזהה הפרסום של המכשיר (Google Advertising ID באנדרואיד; ב-iOS, ה-IDFA של Apple רק אם אישרתם מעקב) וכתובת ה-IP</li>
+      <li><strong>מיקום משוער:</strong> שנגזר מכתובת ה-IP</li>
+      <li><strong>נתוני שימוש:</strong> הפרסומות שהוצגו והפעולות שלכם בהן</li>
+      <li><strong>אבחון:</strong> נתוני קריסות וביצועים שקשורים להצגת פרסומות</li>
+    </ul>
+    <p>איך Google משתמשת בנתונים מאפליקציות שמשתמשות בשירותים שלה: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener" dir="ltr">policies.google.com/technologies/partner-sites</a>.</p>
+
+    <h2>5. שימוש באינטרנט</h2>
+    <p>אפשר לשחק ב-Lucky Breaks בלי חיבור לאינטרנט. החיבור משמש רק לטבלת השיאים ולפרסומות.</p>
+
+    <h2>6. פרטיות ילדים</h2>
+    <p>Lucky Breaks לא מיועד לילדים מתחת לגיל 13, ואנחנו לא אוספים ביודעין מידע אישי מילדים. אנחנו עצמנו לא אוספים מידע אישי; ההתקדמות במשחק נשארת במכשיר.</p>
+
+    <h2>7. הבחירות שלכם</h2>
+    <ul>
+      <li><strong>מחיקת נתוני המשחק:</strong> הגדרות ← איפוס מלא באפליקציה.</li>
+      <li><strong>טבלת השיאים:</strong> אל תתחברו ל-Game Center או ל-Google Play Games, או נהלו את הפרופיל והניקוד שלכם בשירותים האלה.</li>
+      <li><strong>הסכמה לפרסומות (האזור הכלכלי האירופי, בריטניה, שווייץ):</strong> הגדרות ← פרטיות במודעות באפליקציה.</li>
+      <li><strong>פרסומות (iOS):</strong> הגדרות ← פרטיות ואבטחה ← מעקב, וגם הגדרות ← פרטיות ואבטחה ← פרסום של Apple.</li>
+      <li><strong>פרסומות (אנדרואיד):</strong> הגדרות ← Google ← מודעות (או הגדרות ← פרטיות ← מודעות) כדי לאפס או למחוק את מזהה הפרסום.</li>
+    </ul>
+
+    <h2>8. שינויים במדיניות</h2>
+    <p>אם המדיניות תשתנה, הגרסה החדשה תפורסם בעמוד הזה עם תאריך תחילה חדש.</p>
+
+    <div class="card">
+      <h2 style="margin-top: 0;">9. יצירת קשר</h2>
+      <p>שאלות על המדיניות או על המשחק? פנו למפתח:</p>
+      <p><strong>מפתח:</strong> שוהם ברכה<br />
+      <strong>דוא״ל:</strong> <a href="mailto:123shohambr123@gmail.com" dir="ltr">123shohambr123@gmail.com</a><br />
+      <strong>עמוד תמיכה:</strong> <a href="../support/">התמיכה של Lucky Breaks</a></p>
+    </div>
     </div>
   </main>
 </body>

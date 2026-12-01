@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en" data-title-he="Lucky Breaks — משחק פאזל לאייפון ולאנדרואיד">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,6 +26,28 @@
   <meta name="twitter:description" content="Out of moves? Smash, burn, stash, or draw the exact piece you need." />
   <meta name="twitter:image" content="https://shopork.github.io/lucky-breaks-legal/img/og-image.jpg" />
 
+  <script>
+    // Pick English or Hebrew from the phone/browser language (?lang=he|en or the switch link overrides it).
+    (function () {
+      var lang = null, KEY = 'lb-lang';
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'he' || q === 'en') { lang = q; localStorage.setItem(KEY, q); } else { lang = localStorage.getItem(KEY); }
+      } catch (e) {}
+      if (lang !== 'he' && lang !== 'en') {
+        var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        lang = 'en';
+        for (var i = 0; i < list.length; i++) {
+          var c = String(list[i]).toLowerCase().slice(0, 2);
+          if (c === 'he' || c === 'iw') { lang = 'he'; break; }
+          if (c === 'en') break;
+        }
+      }
+      var root = document.documentElement;
+      root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr'; root.setAttribute('data-lang', lang);
+      if (lang === 'he' && root.getAttribute('data-title-he')) document.title = root.getAttribute('data-title-he');
+    })();
+  </script>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -40,21 +62,31 @@
     .store[hidden] { display: none; }
     footer { margin-top: 32px; font-size: 14px; color: #a5accf; }
     footer a { color: #67e8f9; }
+    html[data-lang="he"] .en, html:not([data-lang="he"]) .he { display: none !important; }
+    .lang-switch { position: fixed; top: 14px; inset-inline-end: 16px; font-size: 14px; color: #67e8f9; text-decoration: none; padding: 6px 12px; border: 1px solid #2b2f63; border-radius: 999px; background: #171938; }
   </style>
 </head>
 <body>
+  <a class="lang-switch en" href="?lang=he" lang="he">עברית</a>
+  <a class="lang-switch he" href="?lang=en" lang="en">English</a>
   <main>
     <img class="icon" src="img/icon.jpg" alt="Lucky Breaks icon" width="132" height="132" />
     <h1>Lucky Breaks</h1>
-    <p class="tagline">Out of moves? Smash, burn, stash, or draw the exact piece you need.</p>
+    <p class="tagline en" lang="en">Out of moves? Smash, burn, stash, or draw the exact piece you need.</p>
+    <p class="tagline he" lang="he">נגמרו המהלכים? נפצו, שרפו, שמרו או ציירו בדיוק את הצורה שאתם צריכים.</p>
     <div class="stores">
-      <a class="store" id="ios" href="#" hidden>Download on the App Store</a>
-      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.blockgames.blockpuzzle">Get it on Google Play</a>
+      <a class="store" id="ios" href="#" hidden><span class="en" lang="en">Download on the App Store</span><span class="he" lang="he">להורדה ב-App Store</span></a>
+      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.blockgames.blockpuzzle"><span class="en" lang="en">Get it on Google Play</span><span class="he" lang="he">זמין ב-Google Play</span></a>
     </div>
-    <footer>
+    <footer class="en" lang="en">
       A puzzle game by Shoham Bracha ·
       <a href="support/">Support</a> ·
       <a href="privacy/">Privacy Policy</a>
+    </footer>
+    <footer class="he" lang="he">
+      משחק פאזל מאת שוהם ברכה ·
+      <a href="support/">תמיכה</a> ·
+      <a href="privacy/">מדיניות פרטיות</a>
     </footer>
   </main>
   <script>
